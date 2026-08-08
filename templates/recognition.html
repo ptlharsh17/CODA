@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CODA - Recognition</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <div class="logo">
+        CODA
+    </div>
+
+    <!-- STATUS -->
+
+    <div class="status">
+        Status:
+        <span id="cameraStatus">
+            Connecting...
+        </span>
+    </div>
+
+
+    <!-- MAIN -->
+
+    <div class="recognition-container">
+
+        <!-- CAMERA -->
+
+        <div class="camera-panel">
+
+            <h2>📷 Webcam Feed</h2>
+
+            <div class="camera-placeholder">
+
+                <img
+                    id="camera"
+                    src="{{ url_for('video_feed') }}"
+                    alt="Live Camera Feed"
+                >
+
+            </div>
+
+            <p class="camera-info">
+                Camera is streaming through OpenCV + MediaPipe
+            </p>
+
+        </div>
+
+
+        <!-- RECOGNITION -->
+
+        <div class="result-panel">
+
+            <h2>🤖 CODA Recognition</h2>
+
+
+            <!-- CURRENT PREDICTION -->
+
+            <div class="prediction-box">
+
+                <div class="label">
+                    Current Sign
+                </div>
+
+                <div
+                    id="prediction"
+                    class="prediction"
+                >
+                    No Hand
+                </div>
+
+            </div>
+
+
+            <!-- CONFIDENCE -->
+
+            <div class="confidence-box">
+
+                <div class="label">
+                    Confidence
+                </div>
+
+                <div
+                    id="confidence"
+                    class="confidence"
+                >
+                    0%
+                </div>
+
+            </div>
+
+
+            <!-- SENTENCE -->
+
+            <div class="sentence-box">
+
+                <div class="label">
+                    Sentence
+                </div>
+
+                <div
+                    id="sentence"
+                    class="sentence"
+                >
+                    —
+                </div>
+
+            </div>
+
+
+            <!-- CONTROLS -->
+
+            <div class="controls">
+
+                <button onclick="addSpace()">
+                    SPACE
+                </button>
+
+                <button onclick="deleteLast()">
+                    ⌫ DELETE
+                </button>
+
+                <button onclick="clearSentence()">
+                    🗑 CLEAR
+                </button>
+
+                <button onclick="speakSentence()">
+                    🔊 SPEAK
+                </button>
+
+            </div>
+
+
+            <!-- INSTRUCTIONS -->
+
+            <div class="instructions">
+
+                <p>
+                    Show a sign and hold it steady.
+                </p>
+
+                <p>
+                    Remove your hand before showing
+                    the next letter.
+                </p>
+
+                <p>
+                    <b>Space</b> = Space
+                    &nbsp;|&nbsp;
+                    <b>Backspace</b> = Delete
+                    &nbsp;|&nbsp;
+                    <b>C</b> = Clear
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // ==============================================
+        // GET CODA STATUS
+        // ==============================================
+
+        async function updateStatus() {
+
+            try {
+
+                const response = await fetch(
+                    "/api/status"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Status error");
+                }
+
+                const data = await response.json();
+
+                document.getElementById(
+                    "prediction"
+                ).textContent =
+                    data.prediction;
+
+
+                document.getElementById(
+                    "confidence"
+                ).textContent =
+                    data.confidence.toFixed(1) + "%";
+
+
+                document.getElementById(
+                    "sentence"
+                ).textContent =
+                    data.sentence || "—";
+
+
+                document.getElementById(
+                    "cameraStatus"
+                ).textContent =
+                    data.camera ? "Active" : "Offline";
+
+            }
+
+            catch (error) {
+
+                document.getElementById(
+                    "cameraStatus"
+                ).textContent =
+                    "Connection Error";
+
+            }
+
+        }
+
+
+        // ==============================================
+        // ADD SPACE
+        // ==============================================
+
+        async function addSpace() {
+
+            try {
+
+                await fetch(
+                    "/api/space",
+                    {
+                        method: "POST"
+                    }
+                );
+
+                updateStatus();
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "Space error:",
+                    error
+                );
+
+            }
+
+        }
+
+
+        // ==============================================
+        // DELETE LAST CHARACTER
+        // ==============================================
+
+        async function deleteLast() {
+
+            try {
+
+                await fetch(
+                    "/api/delete",
+                    {
+                        method: "POST"
+                    }
+                );
+
+                updateStatus();
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "Delete error:",
+                    error
+                );
+
+            }
+
+        }
+
+
+        // ==============================================
+        // CLEAR SENTENCE
+        // ==============================================
+
+        async function clearSentence() {
+
+            try {
+
+                await fetch(
+                    "/api/clear",
+                    {
+                        method: "POST"
+                    }
+                );
+
+                updateStatus();
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "Clear error:",
+                    error
+                );
+
+            }
+
+        }
+
+
+        // ==============================================
+        // TEXT TO SPEECH
+        // ==============================================
+
+        function speakSentence() {
+
+            const sentenceElement =
+                document.getElementById(
+                    "sentence"
+                );
+
+            const text =
+                sentenceElement.textContent.trim();
+
+            if (!text || text === "—") {
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+
+            const speech =
+                new SpeechSynthesisUtterance(
+                    text
+                );
+
+            speech.lang = "en-US";
+            speech.rate = 0.9;
+            speech.pitch = 1.0;
+            speech.volume = 1.0;
+
+            window.speechSynthesis.speak(
+                speech
+            );
+
+        }
+
+
+        // ==============================================
+        // KEYBOARD CONTROLS
+        // ==============================================
+
+        document.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (
+                    event.code === "Space"
+                ) {
+
+                    event.preventDefault();
+
+                    addSpace();
+
+                }
+
+                else if (
+                    event.code === "Backspace"
+                ) {
+
+                    event.preventDefault();
+
+                    deleteLast();
+
+                }
+
+                else if (
+                    event.key.toLowerCase() === "c"
+                ) {
+
+                    clearSentence();
+
+                }
+
+            }
+        );
+
+
+        // ==============================================
+        // UPDATE STATUS
+        // ==============================================
+
+        setInterval(
+            updateStatus,
+            250
+        );
+
+
+        // Initial status
+        updateStatus();
+
+    </script>
+
+</body>
+
+</html>

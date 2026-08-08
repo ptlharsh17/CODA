@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# VS Code
+.vscode/
+
+# Python environment
+*.egg-info/
+
+# Local datasets
+dataset/
+datasets/
+
+# Test/output files
+*.log
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db

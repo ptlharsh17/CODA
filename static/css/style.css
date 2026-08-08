@@ -1,0 +1,528 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+
+    background:
+    radial-gradient(circle at top left,#1E3A8A 0%,transparent 35%),
+    radial-gradient(circle at bottom right,#0891B2 0%,transparent 30%),
+    linear-gradient(135deg,#020617,#0F172A,#111827);
+
+    color:white;
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    overflow-x:hidden;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 60px;
+
+    background:#111827;
+
+    animation:fadeDown .8s ease;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+    color:#3B82F6;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:35px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+}
+
+.container{
+
+    width:80%;
+
+    max-width:900px;
+
+    margin:auto;
+
+    text-align:center;
+
+    padding-top:120px;
+
+    animation:fadeUp 1s ease;
+
+}
+
+h1{
+    font-size:72px;
+}
+
+h2{
+    color:#94A3B8;
+    margin-top:10px;
+}
+
+button{
+    margin-top:40px;
+    padding:15px 40px;
+
+    background:#2563EB;
+
+    color:white;
+
+    border:none;
+
+    border-radius:10px;
+
+    font-size:18px;
+
+    cursor:pointer;
+}
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    width:450px;
+
+    height:450px;
+
+    background:#2563EB;
+
+    filter:blur(180px);
+
+    opacity:0.15;
+
+    top:-120px;
+
+    left:-120px;
+
+    z-index:-1;
+
+}
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    width:400px;
+
+    height:400px;
+
+    background:#06B6D4;
+
+    filter:blur(180px);
+
+    opacity:0.12;
+
+    bottom:-100px;
+
+    right:-100px;
+
+    z-index:-1;
+
+}
+
+.tagline{
+
+    color:#38BDF8;
+
+    font-size:18px;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+    margin-bottom:20px;
+
+}
+
+.description{
+
+    width:70%;
+
+    margin:30px auto;
+
+    color:#94A3B8;
+
+    font-size:20px;
+
+    line-height:1.8;
+
+}
+
+button{
+
+    margin-top:35px;
+
+    padding:18px 50px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:linear-gradient(135deg,#2563EB,#06B6D4);
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    letter-spacing:1px;
+
+    cursor:pointer;
+
+    transition:all .35s ease;
+
+    box-shadow:0 10px 25px rgba(37,99,235,.35);
+
+}
+
+button:hover{
+
+    transform:translateY(-5px) scale(1.03);
+
+    box-shadow:0 20px 45px rgba(37,99,235,.55);
+
+}
+
+button:active{
+
+    transform:scale(.98);
+
+}
+
+.features{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:30px;
+
+    margin-top:90px;
+
+    flex-wrap:wrap;
+
+}
+
+.card{
+
+    width:280px;
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:18px;
+
+    padding:30px;
+
+    transition:.35s;
+
+    animation:fadeUp 1.2s ease;
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+    border-color:#3B82F6;
+
+    box-shadow:0 15px 35px rgba(37,99,235,.25);
+
+}
+
+.card h3{
+
+    margin-bottom:18px;
+
+    color:#38BDF8;
+
+}
+
+.card p{
+
+    color:#94A3B8;
+
+    line-height:1.7;
+
+}
+
+footer{
+
+    margin-top:120px;
+
+    padding:30px;
+
+    text-align:center;
+
+    color:#94A3B8;
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+}
+
+footer p{
+
+    margin:8px;
+
+    font-size:15px;
+
+    animation:fadeUp 1.5s ease;
+
+}
+
+.creator{
+
+    margin-top:20px;
+
+    color:#38BDF8;
+
+    font-size:16px;
+
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes fadeUp {
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes fadeDown {
+
+    from{
+        opacity:0;
+        transform:translateY(-30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* ---------- Responsive Design ---------- */
+
+@media (max-width: 768px) {
+
+    nav{
+        flex-direction:column;
+        gap:20px;
+        padding:20px;
+    }
+
+    nav ul{
+        flex-direction:column;
+        align-items:center;
+        gap:15px;
+    }
+
+    h1{
+        font-size:42px;
+    }
+
+    .description{
+        width:95%;
+        font-size:17px;
+    }
+
+    .features{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .card{
+        width:90%;
+    }
+
+    button{
+        width:100%;
+        max-width:320px;
+    }
+
+}
+
+/* ---------- Recognition Dashboard ---------- */
+
+.dashboard{
+
+    width:90%;
+
+    max-width:1300px;
+
+    margin:60px auto;
+
+    display:flex;
+
+    gap:30px;
+
+    flex-wrap:wrap;
+
+}
+
+.camera-panel,
+.result-panel{
+
+    flex:1;
+
+    min-width:350px;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:18px;
+
+    padding:25px;
+
+}
+
+.camera-placeholder{
+
+    margin-top:20px;
+
+    height:420px;
+
+    border:2px dashed #3B82F6;
+
+    border-radius:15px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:#94A3B8;
+
+    font-size:20px;
+
+    overflow:hidden;
+
+}
+
+.status{
+
+    color:white;
+
+}
+
+.status span{
+
+    color:#22C55E;
+
+    font-weight:bold;
+
+}
+
+.waiting{
+
+    margin-top:30px;
+
+    color:#94A3B8;
+
+    font-size:20px;
+
+}
+
+.button-area{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin-bottom:60px;
+
+}
+
+#camera{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    border-radius:12px;
+
+}
+
+.camera-info{
+
+    color:#38BDF8;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+}
+
+/* =====================================================
+   CODA RECOGNITION CAMERA
+   ===================================================== */
+
+.recognition-container {
+    width: 95%;
+    max-width: 1500px;
+    margin: 30px auto;
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.camera-panel {
+    flex: 2;
+    min-width: 0;
+}
+
+.result-panel {
+    flex: 1;
+    min-width: 300px;
+}
+
+.camera-placeholder {
+    width: 100%;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.camera-placeholder img {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 650px;
+    object-fit: cover;
+}
